@@ -30,7 +30,8 @@ const itemSx = (c) => ({
   },
 })
 
-export default function Sidebar({ onNavigate, onLogout }) {
+// menu : entrées affichées (administration par défaut, ou espace fidèle).
+export default function Sidebar({ onNavigate, onLogout, menu = adminMenu }) {
   const c = useTheme().carn
 
   return (
@@ -48,7 +49,7 @@ export default function Sidebar({ onNavigate, onLogout }) {
       </Box>
 
       <List component="nav" sx={{ px: 1.5, flex: 1, overflowY: 'auto' }}>
-        {adminMenu.map(({ label, path, icon: Icon }) => (
+        {menu.map(({ label, path, icon: Icon }) => (
           <ListItemButton key={path} component={NavLink} to={path} end onClick={onNavigate} sx={itemSx(c)}>
             <ListItemIcon><Icon fontSize="small" /></ListItemIcon>
             <ListItemText primary={label} />

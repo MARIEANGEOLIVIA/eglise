@@ -12,7 +12,8 @@ import NotificationsNoneRounded from '@mui/icons-material/NotificationsNoneRound
 import KeyboardArrowDownRounded from '@mui/icons-material/KeyboardArrowDownRounded'
 import { currentUser } from '../data/dashboard'
 
-export default function Topbar({ onMenu, notify }) {
+// user : utilisateur affiché à droite (administratrice par défaut).
+export default function Topbar({ onMenu, notify, user = currentUser, notifCount = 3, onBell }) {
   const c = useTheme().carn
   const [query, setQuery] = useState('')
 
@@ -36,19 +37,19 @@ export default function Topbar({ onMenu, notify }) {
 
       <Box sx={{ flex: 1 }} />
 
-      <IconButton aria-label="Notifications" onClick={() => notify('3 nouvelles notifications')} sx={{ color: c.primary }}>
-        <Badge badgeContent={3} color="error" sx={{ '& .MuiBadge-badge': { fontSize: 9, minWidth: 15, height: 15 } }}>
+      <IconButton aria-label="Notifications" onClick={onBell ?? (() => notify(`${notifCount} nouvelles notifications`))} sx={{ color: c.primary }}>
+        <Badge badgeContent={notifCount} color="error" sx={{ '& .MuiBadge-badge': { fontSize: 9, minWidth: 15, height: 15 } }}>
           <NotificationsNoneRounded />
         </Badge>
       </IconButton>
 
       <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25 }}>
         <Avatar sx={{ width: 38, height: 38, fontSize: 13, fontWeight: 700, background: 'linear-gradient(135deg,#8a5a3c,#3d2416)' }}>
-          {currentUser.initials}
+          {user.initials}
         </Avatar>
         <Box sx={{ display: { xs: 'none', md: 'block' } }}>
-          <Typography sx={{ fontSize: 13.5, fontWeight: 700, lineHeight: 1.2 }}>{currentUser.name}</Typography>
-          <Typography sx={{ fontSize: 11.5, color: 'text.secondary' }}>{currentUser.role}</Typography>
+          <Typography sx={{ fontSize: 13.5, fontWeight: 700, lineHeight: 1.2 }}>{user.name}</Typography>
+          <Typography sx={{ fontSize: 11.5, color: 'text.secondary' }}>{user.role}</Typography>
         </Box>
         <KeyboardArrowDownRounded fontSize="small" sx={{ display: { xs: 'none', md: 'block' } }} />
       </Box>

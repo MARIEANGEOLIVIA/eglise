@@ -15,12 +15,11 @@ import HeadphonesRounded from '@mui/icons-material/HeadphonesRounded'
 import KeyboardArrowDownRounded from '@mui/icons-material/KeyboardArrowDownRounded'
 import LocationOnRounded from '@mui/icons-material/LocationOnRounded'
 import PlayArrowRounded from '@mui/icons-material/PlayArrowRounded'
-import ShoppingCartRounded from '@mui/icons-material/ShoppingCartRounded'
+import BookCard from '../../components/BookCard'
 import { Wave } from '../../components/Illustrations'
 import VerseCarousel from '../../components/VerseCarousel'
 import Reveal from '../../components/anim/Reveal'
 import CountUp from '../../components/anim/CountUp'
-import { formatFcfa } from '../../data/dashboard'
 import { img } from '../../data/images'
 import { announcements, books, church, figures, heroSlides, pastor, publicEvents, sermons, serviceTimes, values } from '../../data/public'
 
@@ -221,7 +220,7 @@ export default function Home() {
           {publicEvents.map((e, i) => (
             <Reveal key={e.id} delay={i * 150}>
               <Card sx={{ height: '100%', ...lift }}>
-                <CardActionArea onClick={() => notify(`Détail : ${e.title} (démonstration)`)} sx={{ height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'stretch', justifyContent: 'flex-start' }}>
+                <CardActionArea component={RouterLink} to={`/programmes?ev=${e.id}`} sx={{ height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'stretch', justifyContent: 'flex-start' }}>
                   <Box sx={{ position: 'relative', height: 190, overflow: 'hidden' }}>
                     <Box component="img" src={e.image} alt="" loading="lazy" sx={zoomImg} />
                     <Box sx={{ position: 'absolute', left: 14, top: 14, width: 56, height: 60, borderRadius: '12px', bgcolor: '#fff', color: c.primary, display: 'grid', alignContent: 'center', textAlign: 'center', boxShadow: '0 4px 12px rgba(0,0,0,.15)' }}>
@@ -274,7 +273,7 @@ export default function Home() {
           {sermons.map((s, i) => (
             <Reveal key={s.id} delay={i * 150}>
               <Card sx={{ height: '100%', ...lift }}>
-                <CardActionArea onClick={() => notify(`Lecture de « ${s.title} » (lecteur de démonstration)`)}>
+                <CardActionArea component={RouterLink} to={`/mediatheque/${s.id}`}>
                   <Box sx={{ height: 180, position: 'relative', overflow: 'hidden' }}>
                     <Box component="img" src={s.image} alt="" loading="lazy" sx={zoomImg} />
                     <Box sx={{ position: 'absolute', inset: 0, background: `linear-gradient(180deg, transparent 30%, ${c.primary}CC)` }} />
@@ -311,34 +310,21 @@ export default function Home() {
           <Box sx={{ display: 'grid', gap: 2, gridTemplateColumns: { xs: '1fr 1fr', md: 'repeat(4, 1fr)' } }}>
             {books.map((b, i) => (
               <Reveal key={b.id} delay={i * 100} direction="zoom">
-                <Card sx={{ bgcolor: c.bg, display: 'flex', flexDirection: 'column', height: '100%', ...lift }}>
-                  <Box sx={{ m: 2, mb: 0, perspective: '800px' }}>
-                    <Box sx={{ aspectRatio: '3 / 4', maxHeight: 260, mx: 'auto', borderRadius: '6px 12px 12px 6px', background: `linear-gradient(150deg, ${b.cover[0]}, ${b.cover[1]})`, color: '#fff', p: 2, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', boxShadow: 'inset 6px 0 0 rgba(0,0,0,.18), 4px 6px 14px rgba(0,0,0,.15)', transition: 'transform .5s ease', '.MuiCard-root:hover &': { transform: 'rotateY(-14deg)' }, ...noMotion }}>
-                      <Typography sx={{ fontSize: 10, letterSpacing: 2, opacity: 0.8 }}>CARN</Typography>
-                      <Typography sx={{ fontWeight: 800, fontSize: { xs: 15, md: 18 }, lineHeight: 1.2 }}>{b.title}</Typography>
-                    </Box>
-                  </Box>
-                  <Box sx={{ p: 2, flex: 1, display: 'flex', flexDirection: 'column' }}>
-                    <Typography sx={{ fontWeight: 700, fontSize: 14 }}>{b.title}</Typography>
-                    <Typography sx={{ fontSize: 12.5, color: 'text.secondary', flex: 1 }}>{b.author}</Typography>
-                    <Box sx={{ display: 'flex', alignItems: 'center', mt: 1.25, gap: 1 }}>
-                      <Typography sx={{ fontWeight: 800, color: c.primary }}>{formatFcfa(b.price)}CFA</Typography>
-                      <Button size="small" variant="contained" aria-label={`Ajouter ${b.title} au panier`} onClick={() => notify(`« ${b.title} » ajouté au panier (démonstration)`)} sx={{ ml: 'auto', minWidth: 0, px: 1.25, boxShadow: 'none', transition: 'transform .2s', '&:active': { transform: 'scale(.9)' } }}>
-                        <ShoppingCartRounded fontSize="small" />
-                      </Button>
-                    </Box>
-                  </Box>
-                </Card>
+                <BookCard book={b} notify={notify} />
               </Reveal>
             ))}
           </Box>
+          {/* Attribution exigée par les licences des photos */}
+          <Typography sx={{ fontSize: 11, color: 'text.secondary', mt: 1.5 }}>
+            Photos des livres : Wikimedia Commons — {books.map((b) => b.credit).join(' · ')}.
+          </Typography>
         </Container>
       </Box>
 
-      {/* 10. Versets qui défilent */}
-      <Container maxWidth="lg" sx={section}>
+      {/* 10. Versets qui défilent (bande réduite) */}
+      <Container maxWidth="md" sx={{ py: { xs: 5, md: 6 } }}>
         <Reveal direction="zoom">
-          <VerseCarousel image={img.cathedrale} />
+          <VerseCarousel image={img.leverSoleil} size="small" />
         </Reveal>
       </Container>
     </>

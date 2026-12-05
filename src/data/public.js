@@ -1,4 +1,5 @@
 import { img } from './images'
+import { bookCatalog, media, programs, shortDate } from './catalog'
 
 // Données fictives de l'espace public. À remplacer par les vraies
 // informations fournies par l'église (cahier des charges V4.1, section 8).
@@ -9,11 +10,12 @@ export const church = {
   tagline: 'Une famille pour adorer, grandir et servir ensemble.',
   vision:
     'Le CARN est une église qui annonce l’Évangile, accompagne chaque fidèle dans sa croissance spirituelle et sert la communauté avec amour.',
-  address: 'Adresse de l’église (à compléter)',
-  phone: '+225 00 00 00 00 00',
+  address: 'Gonzagueville, Port-Bouët, Abidjan',
+  phone: '+225 05 65 83 85 70',
   email: 'contact@carn.example',
-  // Position fictive (Abidjan) : à remplacer par les coordonnées réelles de l'église.
-  location: { lat: 5.3364, lon: -4.0267 },
+  // Abidjan, Port-Bouët, Gonzagueville (centre du quartier, Terminus Gonzagueville).
+  // À ajuster sur l'emplacement exact de l'église.
+  location: { lat: 5.2403, lon: -3.9006 },
 }
 
 export const serviceTimes = [
@@ -35,22 +37,10 @@ export const pastor = {
   bio: 'Serviteur de Dieu depuis plus de vingt ans, le pasteur conduit le CARN avec une vision de réveil, de formation des disciples et d’ouverture aux nations. Il enseigne chaque dimanche et accompagne les responsables de départements.',
 }
 
-export const publicEvents = [
-  { id: 1, image: img.egliseInterieur, day: 14, month: 'Déc', title: 'Culte dominical', time: '09h00 – 12h00', place: 'Auditorium principal', text: 'Louange, prédication et prière pour les familles.' },
-  { id: 2, image: img.priere, day: 20, month: 'Déc', title: 'Réunion de prière', time: '19h00 – 21h00', place: 'Salle de prière', text: 'Une soirée d’intercession pour l’église et la nation.' },
-  { id: 3, image: img.noel, day: 25, month: 'Déc', title: 'Veillée de Noël', time: '18h00 – 22h00', place: 'Auditorium principal', text: 'Chants de Noël, théâtre des jeunes et message de Noël.' },
-]
-
 export const announcements = [
   { id: 1, date: '02 déc.', title: 'Inscriptions à l’école biblique', text: 'La nouvelle session commence le 10 janvier. Inscriptions à l’accueil.' },
   { id: 2, date: '28 nov.', title: 'Collecte de vêtements', text: 'Le département des Femmes reçoit vos dons jusqu’au 20 décembre.' },
   { id: 3, date: '25 nov.', title: 'Répétitions de la chorale', text: 'Répétitions supplémentaires chaque samedi à 15h00 avant Noël.' },
-]
-
-export const sermons = [
-  { id: 1, image: img.adoration, title: 'Marcher par la foi', speaker: 'Pasteur principal', theme: 'Foi', date: '07 déc. 2026', duration: '48 min', type: 'Vidéo' },
-  { id: 2, image: img.bibleCafe, title: 'La puissance de la prière', speaker: 'Pasteur principal', theme: 'Prière', date: '30 nov. 2026', duration: '52 min', type: 'Audio' },
-  { id: 3, image: img.scene, title: 'Servir avec joie', speaker: 'Responsable Jeunesse', theme: 'Service', date: '23 nov. 2026', duration: '41 min', type: 'Vidéo' },
 ]
 
 // Chiffres de la bande animée de l'accueil (fictifs).
@@ -64,9 +54,7 @@ export const figures = [
 // Diaporama de la bannière d'accueil.
 export const heroSlides = [img.louange, img.egliseInterieur, img.egliseExterieur]
 
-export const books = [
-  { id: 1, title: 'La Bible', author: 'Édition Louis Segond', price: 8000, cover: ['#04483E', '#2E8B57'] },
-  { id: 2, title: 'Vivre par l’Esprit', author: 'Pasteur principal', price: 5000, cover: ['#2C5040', '#7DBE7A'] },
-  { id: 3, title: '30 jours de prière', author: 'Département Femmes', price: 3500, cover: ['#0B5A46', '#98B9A0'] },
-  { id: 4, title: 'Grandir dans la foi', author: 'École biblique CARN', price: 4500, cover: ['#17302B', '#6FB36B'] },
-]
+// Extraits du catalogue affichés sur la page d'accueil.
+export const publicEvents = programs.slice(0, 3)
+export const sermons = media.slice(0, 3).map((m) => ({ ...m, date: shortDate(m.date) }))
+export const books = bookCatalog.slice(0, 4)

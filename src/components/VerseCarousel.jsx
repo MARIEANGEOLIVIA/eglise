@@ -12,8 +12,13 @@ const DELAY = 6500
 
 // Versets bibliques qui défilent automatiquement.
 // compact : version du tableau de bord ; sinon grande bande de la page d'accueil.
-export default function VerseCarousel({ image, compact = false, sx }) {
+// size="small" : bande réduite de la page d'accueil.
+export default function VerseCarousel({ image, compact = false, size, sx }) {
   const c = useTheme().carn
+  const small = size === 'small'
+  const pad = compact ? 2.5 : small ? { xs: 3, md: 4 } : { xs: 3.5, md: 6 }
+  const minHeight = compact ? 190 : small ? { xs: 230, md: 210 } : { xs: 300, md: 320 }
+  const fontSize = compact ? 14 : small ? { xs: 16.5, md: 19 } : { xs: 19, md: 26 }
   const [index, setIndex] = useState(0)
   const [paused, setPaused] = useState(false)
   const count = verses.length
@@ -40,8 +45,8 @@ export default function VerseCarousel({ image, compact = false, sx }) {
         overflow: 'hidden',
         color: '#fff',
         borderRadius: compact ? '16px' : '24px',
-        p: compact ? 2.5 : { xs: 3.5, md: 6 },
-        minHeight: compact ? 190 : { xs: 300, md: 320 },
+        p: pad,
+        minHeight,
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'center',
@@ -61,7 +66,15 @@ export default function VerseCarousel({ image, compact = false, sx }) {
           }}
         />
       )}
-      <Box sx={{ position: 'absolute', inset: 0, background: `linear-gradient(110deg, ${c.primary}F2 0%, ${c.primary}D9 50%, ${c.gradB}99 100%)` }} />
+      <Box
+        sx={{
+          position: 'absolute', inset: 0,
+          // Bande réduite : voile plus léger à droite pour laisser voir la photo.
+          background: small
+            ? `linear-gradient(100deg, ${c.primary}F0 0%, ${c.primary}C7 45%, ${c.primary}40 100%)`
+            : `linear-gradient(110deg, ${c.primary}F2 0%, ${c.primary}D9 50%, ${c.gradB}99 100%)`,
+        }}
+      />
 
       <Dove
         sx={{
@@ -90,7 +103,7 @@ export default function VerseCarousel({ image, compact = false, sx }) {
                 pr: compact ? 5 : { xs: 0, md: 8 },
               }}
             >
-              <Typography sx={{ fontSize: compact ? 14 : { xs: 19, md: 26 }, fontWeight: compact ? 600 : 700, lineHeight: 1.45, maxWidth: compact ? '100%' : 820 }}>
+              <Typography sx={{ fontSize, fontWeight: compact ? 600 : 700, lineHeight: 1.45, maxWidth: compact ? '100%' : 820 }}>
                 « {v.text} »
               </Typography>
               <Box component="span" sx={{ display: 'inline-block', mt: compact ? 1.25 : 2, bgcolor: c.waveB, color: c.primary, fontSize: compact ? 11.5 : 13, fontWeight: 700, px: 1.5, py: 0.5, borderRadius: '12px' }}>
@@ -102,7 +115,7 @@ export default function VerseCarousel({ image, compact = false, sx }) {
       </Box>
 
       {/* Commandes : précédent, points, suivant, barre de progression */}
-      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mt: compact ? 2 : 3.5, position: 'relative', zIndex: 1 }}>
+      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mt: compact || small ? 2 : 3.5, position: 'relative', zIndex: 1 }}>
         <IconButton size="small" onClick={() => go(-1)} aria-label="Verset précédent" sx={{ color: '#fff', bgcolor: 'rgba(255,255,255,.12)', '&:hover': { bgcolor: 'rgba(255,255,255,.25)' } }}>
           <ChevronLeftRounded fontSize="small" />
         </IconButton>

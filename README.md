@@ -17,9 +17,24 @@ Ouvrir ensuite l’adresse affichée par Vite (par défaut http://localhost:5173
 | Adresse | Contenu |
 |---|---|
 | `/` | Page d’accueil publique |
+| `/a-propos` | Vision, mission, histoire, valeurs, pasteur, départements |
+| `/programmes` | Cultes et événements, en liste ou en calendrier (`?ev=<id>` ouvre la fiche) |
+| `/mediatheque`, `/mediatheque/:id` | Prédications audio et vidéo, filtres, lecteur de démonstration |
+| `/librairie`, `/librairie/:id` | Catalogue de livres, fiche livre |
+| `/librairie/panier` | Panier et commande (paiement simulé) |
+| `/contact` | Coordonnées, formulaire, carte |
+| `/espace-fidele/connexion` | Connexion à l’espace fidèle |
+| `/espace-fidele` | Tableau de bord fidèle, avec `profil`, `annonces`, `notifications`, `prieres` |
 | `/admin` | Tableau de bord d’administration |
 
-Les autres pages publiques et les modules d’administration affichent une page provisoire.
+Les modules d’administration autres que le tableau de bord affichent une page provisoire.
+
+### Compte de démonstration (espace fidèle)
+
+- E-mail : `fidele@carn.example`
+- Mot de passe : `carn2026`
+
+La connexion, le profil, les notifications, les demandes de prière et le panier sont simulés et gardés dans le navigateur (localStorage). Le bouton « Réinitialiser les données de démonstration » de la page Profil remet l’espace fidèle à zéro. Aucun paiement réel n’est effectué.
 
 Autres commandes :
 
@@ -38,9 +53,11 @@ Le projet utilise la palette verte du cahier des charges. Elle est définie une 
 ```
 src/
   theme/         palette CARN et thème MUI
-  layouts/       PublicLayout (en-tête, pied de page), AdminLayout (barre latérale, barre supérieure), menus
-  components/    logo, illustrations, cartes du tableau de bord
-  pages/public/  page d’accueil et pages provisoires (phase 2)
+  layouts/       PublicLayout (en-tête, pied de page), AdminLayout et MemberLayout (barre latérale, barre supérieure), menus
+  context/       panier (CartProvider) et espace fidèle simulé (MemberProvider)
+  components/    logo, illustrations, versets, lecteur, cartes livre et média, tableau de bord
+  pages/public/  accueil, à propos, programmes, médiathèque, librairie, panier, contact
+  pages/member/  connexion, tableau de bord, profil (QR code), annonces, notifications, prières
   pages/admin/   tableau de bord et pages provisoires (phase 4)
   data/          données fictives
 ```
