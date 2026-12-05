@@ -28,7 +28,7 @@ export default function PageHero({ title, subtitle, image, crumbs = [], position
         }}
       />
       <Box sx={{ position: 'absolute', inset: 0, background: `linear-gradient(100deg, ${c.primary}F2 0%, ${c.primary}CC 50%, ${c.gradA}80 100%)` }} />
-      <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 1, pt: { xs: 5, md: 7 }, pb: { xs: 9, md: 11 } }}>
+      <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 1, pt: { xs: 'calc(72px + 40px)', md: 'calc(72px + 56px)' }, pb: { xs: 9, md: 11 } }}>
         <Breadcrumbs sx={{ color: 'rgba(255,255,255,.75)', fontSize: 13, mb: 1.5, ...enter(0) }}>
           <Link component={RouterLink} to="/" underline="hover" color="inherit">Accueil</Link>
           {crumbs.map((cr) =>

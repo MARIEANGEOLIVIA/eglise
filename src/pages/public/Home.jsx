@@ -77,7 +77,7 @@ function Hero() {
   }, [])
 
   return (
-    <Box sx={{ position: 'relative', overflow: 'hidden', color: '#fff', bgcolor: c.primary, minHeight: { xs: 560, md: 640 }, display: 'flex', alignItems: 'center' }}>
+    <Box sx={{ position: 'relative', overflow: 'hidden', color: '#fff', bgcolor: c.primary, minHeight: { xs: 632, md: 712 }, pt: '72px', display: 'flex', alignItems: 'center' }}>
       {/* Diaporama de photos : fondu enchaîné et léger zoom */}
       {heroSlides.map((src, i) => (
         <Box

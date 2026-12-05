@@ -1,6 +1,7 @@
-import { useState } from 'react'
-import { Link as RouterLink, NavLink, Outlet } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Link as RouterLink, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useTheme } from '@mui/material/styles'
+import Badge from '@mui/material/Badge'
 import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
 import Container from '@mui/material/Container'
@@ -11,12 +12,19 @@ import List from '@mui/material/List'
 import ListItemButton from '@mui/material/ListItemButton'
 import ListItemText from '@mui/material/ListItemText'
 import Snackbar from '@mui/material/Snackbar'
+import Tooltip from '@mui/material/Tooltip'
 import Typography from '@mui/material/Typography'
 import MenuRounded from '@mui/icons-material/MenuRounded'
 import PersonRounded from '@mui/icons-material/PersonRounded'
+import ShoppingCartRounded from '@mui/icons-material/ShoppingCartRounded'
 import CarnLogo from '../components/CarnLogo'
 import { church } from '../data/public'
+import { useCart } from '../context/cartContext'
 import { publicMenu } from './publicMenu'
+
+// Hauteur de l'en-tête : les bannières (Home, PageHero) ajoutent cet espace en haut.
+const HEADER_H = 72
+const heroPrefixes = ['/a-propos', '/programmes', '/mediatheque', '/librairie']
 
 function Brand({ color }) {
   return (
@@ -34,12 +42,39 @@ export default function PublicLayout() {
   const c = useTheme().carn
   const [open, setOpen] = useState(false)
   const [message, setMessage] = useState('')
+  const [scrolled, setScrolled] = useState(false)
+  const cart = useCart()
+  const { pathname } = useLocation()
+
+  // Pages qui commencent par une bannière (hero) : l'en-tête est posé dessus, sans fond.
+  const hasHero = pathname === '/' || heroPrefixes.some((p) => pathname.startsWith(p))
+  const overlay = hasHero && !scrolled
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   return (
     <Box sx={{ minHeight: '100vh', bgcolor: 'background.default', display: 'flex', flexDirection: 'column' }}>
-      {/* En-tête horizontal : l'espace public n'a pas de barre latérale */}
-      <Box component="header" sx={{ position: 'sticky', top: 0, zIndex: 10, bgcolor: c.primary, color: '#fff', boxShadow: '0 2px 12px rgba(4,72,62,.25)' }}>
-        <Container maxWidth="lg" sx={{ display: 'flex', alignItems: 'center', gap: 2, height: 72 }}>
+      {/* En-tête horizontal : l'espace public n'a pas de barre latérale.
+          Transparent au-dessus de la bannière, puis couleur de la bannière au défilement. */}
+      <Box
+        component="header"
+        sx={{
+          position: 'sticky', top: 0, zIndex: 10, color: '#fff', height: HEADER_H,
+          mb: hasHero ? `-${HEADER_H}px` : 0,
+          bgcolor: overlay ? 'transparent' : 'rgba(4,72,62,.88)',
+          backgroundImage: overlay ? 'none' : `linear-gradient(120deg, rgba(4,72,62,.92), rgba(11,90,70,.86))`,
+          backdropFilter: overlay ? 'none' : 'blur(10px)',
+          boxShadow: overlay ? 'none' : '0 2px 14px rgba(4,72,62,.25)',
+          borderBottom: overlay ? '1px solid rgba(255,255,255,.12)' : '1px solid transparent',
+          transition: 'background-color .35s, box-shadow .35s, border-color .35s',
+        }}
+      >
+        <Container maxWidth="lg" sx={{ display: 'flex', alignItems: 'center', gap: 2, height: HEADER_H }}>
           <Brand color="#fff" />
           <Box component="nav" sx={{ ml: 'auto', display: { xs: 'none', md: 'flex' }, gap: 0.5 }}>
             {publicMenu.map((m) => (
@@ -54,10 +89,21 @@ export default function PublicLayout() {
               </Button>
             ))}
           </Box>
-          <Button component={RouterLink} to="/espace-fidele" variant="contained" startIcon={<PersonRounded />} sx={{ ml: { xs: 'auto', md: 1 }, bgcolor: c.waveB, color: c.primary, boxShadow: 'none', '&:hover': { bgcolor: '#fff', boxShadow: 'none' }, display: { xs: 'none', sm: 'inline-flex' } }}>
+          <Tooltip title="Mon panier">
+            <IconButton component={RouterLink} to="/librairie/panier" aria-label={`Panier : ${cart.count} article(s)`} sx={{ color: '#fff', ml: { xs: 'auto', md: 0.5 }, '&:hover': { bgcolor: 'rgba(255,255,255,.12)' } }}>
+              <Badge
+                badgeContent={cart.count}
+                key={cart.count}
+                sx={{ '& .MuiBadge-badge': { bgcolor: c.waveB, color: c.primary, fontWeight: 800, animation: 'carnPop .35s ease', '@keyframes carnPop': { '0%': { transform: 'scale(0) translate(50%,-50%)' }, '70%': { transform: 'scale(1.3) translate(50%,-50%)' }, '100%': { transform: 'scale(1) translate(50%,-50%)' } } } }}
+              >
+                <ShoppingCartRounded />
+              </Badge>
+            </IconButton>
+          </Tooltip>
+          <Button component={RouterLink} to="/espace-fidele" variant="contained" startIcon={<PersonRounded />} sx={{ ml: { xs: 0, md: 0.5 }, bgcolor: c.waveB, color: c.primary, boxShadow: 'none', '&:hover': { bgcolor: '#fff', boxShadow: 'none' }, display: { xs: 'none', sm: 'inline-flex' } }}>
             Espace fidèle
           </Button>
-          <IconButton onClick={() => setOpen(true)} aria-label="Ouvrir le menu" sx={{ color: '#fff', display: { md: 'none' }, ml: { xs: 'auto', sm: 0 } }}>
+          <IconButton onClick={() => setOpen(true)} aria-label="Ouvrir le menu" sx={{ color: '#fff', display: { md: 'none' } }}>
             <MenuRounded />
           </IconButton>
         </Container>

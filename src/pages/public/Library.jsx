@@ -1,31 +1,26 @@
 import { useMemo, useState } from 'react'
-import { Link as RouterLink, useOutletContext } from 'react-router-dom'
+import { useOutletContext } from 'react-router-dom'
 import { useTheme } from '@mui/material/styles'
-import Badge from '@mui/material/Badge'
 import Box from '@mui/material/Box'
 import Card from '@mui/material/Card'
 import Chip from '@mui/material/Chip'
 import Container from '@mui/material/Container'
-import Fab from '@mui/material/Fab'
 import InputAdornment from '@mui/material/InputAdornment'
 import MenuItem from '@mui/material/MenuItem'
 import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
 import SearchRounded from '@mui/icons-material/SearchRounded'
-import ShoppingCartRounded from '@mui/icons-material/ShoppingCartRounded'
 import PageHero from '../../components/PageHero'
 import BookCard from '../../components/BookCard'
 import Reveal from '../../components/anim/Reveal'
 import { img } from '../../data/images'
 import { bookCatalog, bookCategories } from '../../data/catalog'
-import { useCart } from '../../context/cartContext'
 
 const normalize = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
 
 export default function Library() {
   const c = useTheme().carn
   const { notify } = useOutletContext()
-  const cart = useCart()
   const [q, setQ] = useState('')
   const [cat, setCat] = useState('')
   const [sort, setSort] = useState('defaut')
@@ -74,19 +69,6 @@ export default function Library() {
           Photos : Wikimedia Commons et Unsplash — voir public/images/CREDITS.md. Prix et titres de démonstration.
         </Typography>
       </Container>
-
-      {/* Bouton panier flottant */}
-      <Fab
-        component={RouterLink}
-        to="/librairie/panier"
-        color="primary"
-        aria-label={`Panier : ${cart.count} article(s)`}
-        sx={{ position: 'fixed', right: { xs: 16, md: 32 }, bottom: { xs: 16, md: 32 }, zIndex: 20, '&:hover': { transform: 'scale(1.08)' }, transition: 'transform .2s' }}
-      >
-        <Badge badgeContent={cart.count} color="error" key={cart.count} sx={{ '& .MuiBadge-badge': { animation: 'carnPop .35s ease', '@keyframes carnPop': { '0%': { transform: 'scale(0) translate(50%,-50%)' }, '70%': { transform: 'scale(1.3) translate(50%,-50%)' }, '100%': { transform: 'scale(1) translate(50%,-50%)' } } } }}>
-          <ShoppingCartRounded />
-        </Badge>
-      </Fab>
     </>
   )
 }
