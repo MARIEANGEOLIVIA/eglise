@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>CARN — Cahier des charges Frontend V4.1</title>
+<style>
+  @page { size: A4; margin: 16mm 14mm 18mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, Helvetica, sans-serif; color: #1f2a28; font-size: 10.5pt; line-height: 1.5; margin: 0; }
+  h1 { color: #04483E; font-size: 34pt; text-align: center; margin: 30px 0 4px; letter-spacing: 1px; }
+  .sub { text-align: center; color: #5b6b68; margin: 0; }
+  h2 { color: #04483E; font-size: 16pt; margin: 22px 0 8px; page-break-after: avoid; }
+  h3 { color: #2C5040; font-size: 11.5pt; margin: 14px 0 4px; page-break-after: avoid; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; page-break-inside: avoid; }
+  th, td { border: 1px solid #dfe7e2; padding: 6px 9px; text-align: left; vertical-align: top; }
+  th { background: #EBF5EB; color: #04483E; }
+  td.k { background: #EBF5EB; font-weight: 600; width: 26%; }
+  .note { background: #EBF5EB; border: 1px solid #cfe3d3; color: #04483E; font-weight: 600; padding: 9px 12px; margin: 10px 0; page-break-inside: avoid; }
+  .new { display: inline-block; background: #04483E; color: #fff; font-size: 7.5pt; font-weight: 700; padding: 1px 6px; border-radius: 3px; vertical-align: middle; margin-left: 4px; }
+  .sw { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: middle; border: 1px solid #ccd; margin-right: 6px; }
+  ul { margin: 4px 0 8px; padding-left: 20px; }
+  li { margin: 2px 0; }
+  .pb { page-break-before: always; }
+  .annex { border: 1px dashed #98B9A0; padding: 4px 14px 10px; margin-top: 10px; }
+  .small { font-size: 9pt; color: #5b6b68; }
+</style>
+</head>
+<body>
+
+<h1>CARN</h1>
+<p class="sub">CAHIER DES CHARGES FONCTIONNEL</p>
+<p class="sub">FRONTEND — VERSION 4.1 (révision de la V4.0)</p>
+
+<table style="margin-top:22px">
+  <tr><td class="k">Projet</td><td>Centre d’Alliance de Réveil des Nations (CARN)</td></tr>
+  <tr><td class="k">Type</td><td>Plateforme web de gestion et de communication d’église</td></tr>
+  <tr><td class="k">Technologies</td><td>React + Vite ; React Router ; Material UI pour les composants d’interface</td></tr>
+  <tr><td class="k">Périmètre</td><td>Frontend uniquement — données de démonstration</td></tr>
+  <tr><td class="k">Version</td><td>4.1 — 4 décembre 2026. Base fonctionnelle de la V4.0 inchangée.</td></tr>
+</table>
+
+<h2>Objet de la révision V4.1</h2>
+<p>La V4.1 ne change ni le périmètre, ni les trois espaces, ni la référence graphique de la V4.0. Elle précise les points laissés ouverts, pour que l’équipe puisse développer sans interprétation. Les ajouts sont signalés par la mention <span class="new">V4.1</span>.</p>
+<table>
+  <tr><th style="width:30%">Point de la V4.0</th><th>Précision apportée en V4.1</th></tr>
+  <tr><td>Bibliothèque de graphiques non indiquée</td><td>MUI X Charts, pour rester dans l’écosystème Material UI (section 9).</td></tr>
+  <tr><td>Pages Communication, Suivi pastoral, Administration, Paramètres non décrites</td><td>Contenu minimal défini (section 6).</td></tr>
+  <tr><td>Frontière Cultes / Événements / Programmes</td><td>Définitions ajoutées (section 6).</td></tr>
+  <tr><td>Tableau de bord fidèle non décrit</td><td>Contenu défini (section 6).</td></tr>
+  <tr><td>Rôles non listés</td><td>Quatre rôles simulés définis (section 10).</td></tr>
+  <tr><td>Présences et cotisations sans page</td><td>Rattachées au menu Administration (section 7).</td></tr>
+  <tr><td>QR code personnel « si retenu »</td><td>Retenu en affichage simple, sans fonction de pointage réel.</td></tr>
+  <tr><td>Comportement mobile non précisé</td><td>Points de rupture et comportement de la barre latérale définis (section 8).</td></tr>
+  <tr><td>Typographie, formats, visuels</td><td>Police, formats de date et de montant, fourniture des visuels précisés (sections 2 et 8).</td></tr>
+</table>
+
+<h2>Référence graphique à suivre à l’identique</h2>
+<div class="note">Le tableau de bord présenté dans ce cahier des charges est le modèle visuel validé. Il doit être repris tel quel pour l’interface CARN : même ambiance, mêmes teintes de vert, même contraste, même organisation générale et mêmes types de cartes. Aucune nouvelle palette ou variation décorative ne doit être proposée.</div>
+<p>La capture du tableau de bord validée en V4.0 reste la référence. Elle prime sur toute description textuelle des couleurs. Une maquette HTML fidèle (<em>exemple_1_palette_cahier_des_charges.html</em>) accompagne cette version.</p>
+
+<h2>1. Tableau de bord validé — référence à reproduire</h2>
+<p>À respecter : barre latérale vert profond, cartes claires, indicateurs verts, carte de cotisations en dégradé vert, graphiques verts, listes d’événements et d’activités, répartition par département et encart biblique.</p>
+<h3>Inventaire des blocs <span class="new">V4.1</span></h3>
+<table>
+  <tr><th style="width:28%">Zone</th><th>Contenu de démonstration</th></tr>
+  <tr><td>Barre supérieure</td><td>Bouton menu, champ « Rechercher… », cloche avec pastille de notifications, avatar, nom et rôle de l’utilisateur.</td></tr>
+  <tr><td>Accueil</td><td>« Bonjour, [Prénom] ! » et « Que Dieu bénisse votre journée au CARN. »</td></tr>
+  <tr><td>4 indicateurs</td><td>Membres 482 (+12 %), Événements 8 (+1 %), Ouvrages vendus 120 (+18 %), Cotisations 2 450 000 F (+10 %) sur carte en dégradé vert.</td></tr>
+  <tr><td>Statistiques générales</td><td>Courbes Membres et Événements, janvier à juin, sélecteur de période.</td></tr>
+  <tr><td>Prochains événements</td><td>3 événements : date, titre, horaire, vignette ; lien « Voir tout ».</td></tr>
+  <tr><td>Activités récentes</td><td>3 dernières actions avec horodatage relatif ; lien « Voir plus ».</td></tr>
+  <tr><td>Répartition par département</td><td>Anneau : Chorale 35 %, Jeunesse 30 %, Femmes 20 %, Hommes 15 %.</td></tr>
+  <tr><td>Encart biblique</td><td>Verset du jour (Matthieu 18:20) sur fond vert avec illustration.</td></tr>
+  <tr><td>Barre latérale</td><td>Logo CARN, 11 entrées de menu, Déconnexion, vague décorative en bas.</td></tr>
+</table>
+
+<h2>2. Identité visuelle — ne pas réinterpréter</h2>
+<p>La référence visuelle constitue la source de vérité pour les couleurs. Les teintes ci-dessous sont relevées dans l’image pour guider l’intégration CSS ; elles ne remplacent pas l’image.</p>
+<table>
+  <tr><th>Teinte représentative</th><th>Code relevé</th><th>Usage visible dans la référence</th></tr>
+  <tr><td><span class="sw" style="background:#04483E"></span>Vert profond</td><td>#04483E</td><td>Barre latérale et éléments forts</td></tr>
+  <tr><td><span class="sw" style="background:#2C5040"></span>Vert foncé secondaire</td><td>#2C5040</td><td>Courbes, icônes et accents foncés</td></tr>
+  <tr><td><span class="sw" style="background:#98B9A0"></span>Vert sauge</td><td>#98B9A0</td><td>Graphiques et éléments secondaires</td></tr>
+  <tr><td><span class="sw" style="background:#EBF5EB"></span>Vert très clair</td><td>#EBF5EB</td><td>Pastilles, fonds doux et indicateurs</td></tr>
+  <tr><td><span class="sw" style="background:#F5F8FA"></span>Fond clair</td><td>#F5F8FA</td><td>Arrière-plan général de l’espace de travail</td></tr>
+</table>
+<div class="note">Règle impérative : ne pas remplacer le vert profond par du turquoise, du pastel dominant, du rose, du bordeaux ou une autre nuance. Ne pas transformer le rendu en thème doux/féminin. Reproduire le contraste et l’équilibre visibles dans la capture.</div>
+<h3>Règles complémentaires <span class="new">V4.1</span></h3>
+<ul>
+  <li>Les couleurs sont déclarées une seule fois dans le thème Material UI (<em>src/theme/theme.js</em>). Aucun code couleur n’est écrit en dur dans les composants.</li>
+  <li>Police : Inter (repli : Segoe UI, Roboto, Arial). Titres en graisse 700, texte courant en 400–500.</li>
+  <li>Cartes : fond blanc, coins arrondis 14 à 16 px, ombre légère. Pas de bordure colorée.</li>
+  <li>Indicateurs de hausse en vert, sur pastille vert très clair.</li>
+  <li>Pas de mode sombre en V1.</li>
+  <li>L’espace public et l’espace fidèle utilisent la même palette. L’espace public adopte une mise en page de site vitrine (en-tête horizontal), sans barre latérale.</li>
+</ul>
+
+<h2 class="pb">3. Présentation du projet</h2>
+<p>CARN (Centre d’Alliance de Réveil des Nations) est une plateforme web destinée à présenter l’église, faciliter la communication avec les fidèles et soutenir l’organisation de ses activités.</p>
+<h3>Objectifs</h3>
+<ul>
+  <li>Présenter l’église, sa vision, son pasteur et ses activités.</li>
+  <li>Centraliser les programmes, événements, annonces et enseignements.</li>
+  <li>Proposer un espace personnel aux fidèles.</li>
+  <li>Faciliter la gestion des membres, départements et contenus.</li>
+  <li>Présenter les ouvrages de la librairie et les demandes de commande.</li>
+</ul>
+
+<h2>4. Les trois espaces</h2>
+<table>
+  <tr><td class="k">Espace public</td><td>Accueil, présentation de l’église, programmes publics, médiathèque, librairie et contact. Accessible sans compte.</td></tr>
+  <tr><td class="k">Espace fidèle</td><td>Profil, annonces, notifications, événements, demandes de prière et contenus destinés aux membres.</td></tr>
+  <tr><td class="k">Espace administration</td><td>Tableau de bord, membres, départements, programmes, annonces et informations internes selon les responsabilités.</td></tr>
+</table>
+<p><span class="new">V4.1</span> Chaque espace a son propre gabarit de page (<em>PublicLayout</em>, <em>MemberLayout</em>, <em>AdminLayout</em>) et son préfixe d’URL : <em>/</em>, <em>/espace-fidele</em>, <em>/admin</em>.</p>
+
+<h2>5. Périmètre de la première version</h2>
+<p>La première version porte sur le Frontend React + Vite. Les données affichées seront fictives. Les parcours de démonstration doivent fonctionner : navigation, affichage des détails, recherche, filtres, formulaires et confirmations.</p>
+<h3>Ne sont pas encore réels dans cette version</h3>
+<ul>
+  <li>Connexion à une base de données et API réelles.</li>
+  <li>Authentification sécurisée et permissions appliquées côté serveur.</li>
+  <li>Paiements Mobile Money ou carte bancaire.</li>
+  <li>Envoi réel de SMS, e-mails et notifications push.</li>
+  <li>Stockage privé et gestion sécurisée des fichiers.</li>
+</ul>
+<div class="note">Les fonctions simulées seront connectées au Backend dans une version ultérieure.</div>
+<h3>Organisation des données fictives <span class="new">V4.1</span></h3>
+<ul>
+  <li>Les données sont regroupées dans <em>src/data/</em>, un fichier par domaine (membres, événements, livres, médias, annonces…).</li>
+  <li>Les pages lisent les données via de petites fonctions de service (<em>src/services/</em>). Le passage au Backend remplacera ces fonctions sans toucher aux pages.</li>
+  <li>Les ajouts et modifications faits en démonstration sont conservés dans le navigateur (localStorage) et peuvent être réinitialisés.</li>
+</ul>
+
+<h2 class="pb">6. Modules fonctionnels</h2>
+<h3>Accueil et présentation</h3>
+<ul>
+  <li>Présentation de CARN, de sa vision, de son histoire et de ses coordonnées.</li>
+  <li>Présentation du pasteur avec photo et courte biographie.</li>
+  <li>Accès aux programmes, annonces, médiathèque et librairie.</li>
+</ul>
+<h3>Programmes et événements</h3>
+<ul>
+  <li>Liste des cultes, réunions, conférences et événements.</li>
+  <li>Détail : titre, date, heure, lieu, description et visuel.</li>
+  <li>Affichage chronologique ou calendrier.</li>
+  <li><span class="new">V4.1</span> Définitions :
+    <ul>
+      <li><strong>Culte</strong> : rencontre régulière et récurrente (culte dominical, réunion de prière hebdomadaire).</li>
+      <li><strong>Événement</strong> : rencontre ponctuelle (conférence, veillée, concert, retraite).</li>
+      <li><strong>Programme</strong> : vue publique qui réunit cultes et événements publiés.</li>
+    </ul>
+  </li>
+</ul>
+<h3>Médiathèque</h3>
+<ul>
+  <li>Catalogue des prédications et enseignements audio ou vidéo.</li>
+  <li>Filtres par thème, intervenant ou date.</li>
+  <li>Fiche de contenu et lecteur de démonstration.</li>
+</ul>
+<h3>Librairie</h3>
+<ul>
+  <li>Catalogue avec couverture, titre, auteur, description et prix en FCFA.</li>
+  <li>Fiche détaillée et panier de démonstration.</li>
+  <li>Commandes et paiements simulés.</li>
+</ul>
+<h3>Espace fidèle</h3>
+<ul>
+  <li>Profil personnel.</li>
+  <li>Consultation des annonces, programmes et notifications.</li>
+  <li>Formulaire de demande de prière avec confidentialité.</li>
+  <li>QR code personnel — <span class="new">V4.1</span> retenu : affiché sur le profil, généré à partir de l’identifiant fictif du membre, sans pointage réel.</li>
+  <li><span class="new">V4.1</span> Tableau de bord fidèle : message d’accueil, prochains cultes et événements, dernières annonces, notifications non lues, raccourci « Nouvelle demande de prière », verset du jour. Même style de cartes que l’administration, sans indicateurs chiffrés ni données financières.</li>
+</ul>
+<h3>Administration</h3>
+<ul>
+  <li>Tableau de bord conforme à la capture validée.</li>
+  <li>Ajout, consultation, modification et archivage des membres.</li>
+  <li>Gestion des départements, ministères et responsables.</li>
+  <li>Publication et modification des annonces et programmes.</li>
+  <li><span class="new">V4.1</span> Contenu minimal des pages du menu non décrites en V4.0 :
+    <ul>
+      <li><strong>Communication</strong> : rédaction et liste des annonces ; envoi simulé d’un message à un groupe (tous, un département) avec confirmation.</li>
+      <li><strong>Suivi pastoral</strong> : liste des demandes de prière (statut : nouvelle, en cours, traitée) et notes de visite. Accès réservé au rôle Pasteur/Admin.</li>
+      <li><strong>Administration</strong> : présences, cotisations et gestion des utilisateurs et rôles (voir section 7).</li>
+      <li><strong>Paramètres</strong> : informations de l’église (nom, adresse, contacts, réseaux), profil de l’administrateur, réinitialisation des données de démonstration.</li>
+    </ul>
+  </li>
+</ul>
+<h3>Gestion interne</h3>
+<ul>
+  <li>Enregistrement des présences.</li>
+  <li>Suivi simplifié des cotisations et opérations financières.</li>
+  <li>Accès réservé aux responsables concernés ; données fictives uniquement.</li>
+</ul>
+
+<h2 class="pb">7. Pages principales</h2>
+<table>
+  <tr><td class="k">Espace public</td><td>Accueil, À propos, Programmes, Médiathèque, Librairie, Contact.</td></tr>
+  <tr><td class="k">Espace fidèle</td><td>Connexion, Tableau de bord, Mon profil, Annonces, Notifications, Demandes de prière.</td></tr>
+  <tr><td class="k">Administration</td><td>Tableau de bord, Membres, Départements, Cultes, Événements, Librairie, Médiathèque, Communication, Suivi pastoral, Administration, Paramètres.</td></tr>
+</table>
+<h3>Pages complémentaires <span class="new">V4.1</span></h3>
+<table>
+  <tr><td class="k">Pages de détail</td><td>Détail d’un événement, d’un contenu média, d’un livre, d’un membre.</td></tr>
+  <tr><td class="k">Librairie</td><td>Panier et confirmation de commande simulée.</td></tr>
+  <tr><td class="k">Administration</td><td>Sous-pages : Présences, Cotisations, Utilisateurs et rôles.</td></tr>
+  <tr><td class="k">Commun</td><td>Page 404 et page « Accès non autorisé ».</td></tr>
+</table>
+
+<h2>8. Règles de réalisation de l’interface</h2>
+<ul>
+  <li>Reproduire l’organisation du tableau de bord de référence : barre latérale à gauche et contenu principal à droite.</li>
+  <li>Conserver le vert profond, les cartes blanches, les accents verts et les fonds clairs comme sur la capture.</li>
+  <li>Garder les mêmes familles de blocs : statistiques, graphiques, événements, activités récentes, départements et encart biblique.</li>
+  <li>Utiliser des icônes cohérentes et des animations discrètes, sans ajouter de décoration qui change le style.</li>
+  <li>Adapter l’interface à l’ordinateur, la tablette et au téléphone sans modifier l’identité visuelle.</li>
+</ul>
+<h3>Précisions <span class="new">V4.1</span></h3>
+<table>
+  <tr><th style="width:24%">Écran</th><th style="width:20%">Largeur</th><th>Comportement</th></tr>
+  <tr><td>Ordinateur</td><td>≥ 1200 px</td><td>Barre latérale fixe (240 px). Grille du tableau de bord identique à la capture.</td></tr>
+  <tr><td>Tablette</td><td>768 – 1199 px</td><td>Barre latérale masquée, ouverte par le bouton menu. Indicateurs sur 2 colonnes.</td></tr>
+  <tr><td>Téléphone</td><td>&lt; 768 px</td><td>Barre latérale en tiroir. Toutes les cartes sur 1 colonne.</td></tr>
+</table>
+<ul>
+  <li>Icônes : Material Icons (paquet <em>@mui/icons-material</em>).</li>
+  <li>Dates en français (« 14 déc. », « 09h00 – 12h00 »). Montants au format « 2 450 000 F » (FCFA).</li>
+  <li>Accessibilité : contraste lisible, champs de formulaire avec libellés, navigation clavier possible.</li>
+  <li>Visuels (logo, photo du pasteur, images d’événements, couvertures) fournis par l’église. En attendant, images libres de droits ou illustrations neutres.</li>
+</ul>
+
+<h2>9. Technologies</h2>
+<ul>
+  <li><strong>React + Vite</strong> : développement du Frontend.</li>
+  <li><strong>React Router</strong> : navigation entre les pages.</li>
+  <li><strong>Material UI</strong> : composants d’interface personnalisés pour respecter la capture.</li>
+  <li><strong>CSS</strong> : styles, responsive design et animations légères.</li>
+  <li><strong>Git et GitHub</strong> : suivi des versions.</li>
+  <li><span class="new">V4.1</span> <strong>MUI X Charts</strong> : courbes et graphique en anneau du tableau de bord.</li>
+  <li><span class="new">V4.1</span> <strong>qrcode.react</strong> : affichage du QR code personnel.</li>
+</ul>
+
+<h2 class="pb">10. Confidentialité et sécurité</h2>
+<ul>
+  <li>Les informations personnelles des membres ne sont pas publiques.</li>
+  <li>Les demandes de prière sont accessibles uniquement aux personnes autorisées.</li>
+  <li>Les informations financières sont réservées aux profils habilités.</li>
+  <li>Les contrôles d’accès définitifs seront assurés par le Backend.</li>
+</ul>
+<h3>Rôles simulés <span class="new">V4.1</span></h3>
+<table>
+  <tr><th style="width:22%">Rôle</th><th>Accès en démonstration</th></tr>
+  <tr><td>Visiteur</td><td>Espace public uniquement.</td></tr>
+  <tr><td>Fidèle</td><td>Espace public et espace fidèle.</td></tr>
+  <tr><td>Responsable</td><td>Espace fidèle, et en administration : membres et présences de son département, cultes, événements, communication.</td></tr>
+  <tr><td>Pasteur / Admin</td><td>Tous les écrans, dont suivi pastoral, cotisations et paramètres.</td></tr>
+</table>
+<p>La connexion de démonstration propose un compte par rôle. Le rôle choisi masque les menus et bloque les pages non autorisées. Ce contrôle est uniquement visuel : il ne protège pas les données et sera remplacé par le Backend.</p>
+
+<h2>11. Étapes de développement</h2>
+<table>
+  <tr><td class="k">Phase 1</td><td>Initialiser React + Vite, préparer la navigation et reproduire le tableau de bord validé. <span class="new">V4.1</span> Inclut le thème MUI, le gabarit d’administration (barre latérale, barre supérieure) et les composants de cartes réutilisables.</td></tr>
+  <tr><td class="k">Phase 2</td><td>Créer les pages publiques : accueil, présentation, programmes, médiathèque, librairie et contact.</td></tr>
+  <tr><td class="k">Phase 3</td><td>Créer l’espace fidèle : profil, annonces, notifications et demandes de prière.</td></tr>
+  <tr><td class="k">Phase 4</td><td>Créer l’administration : membres, départements et gestion des contenus.</td></tr>
+  <tr><td class="k">Phase 5</td><td>Ajouter les interactions de démonstration, adapter aux mobiles et corriger les erreurs.</td></tr>
+</table>
+
+<h2>12. Critères de validation</h2>
+<ul>
+  <li>Le tableau de bord reprend fidèlement la capture validée, sans changement de palette.</li>
+  <li>Les espaces public, fidèle et administration sont clairement distingués.</li>
+  <li>Les menus, boutons, formulaires, recherches et filtres de démonstration fonctionnent.</li>
+  <li>L’application est utilisable sur ordinateur, tablette et smartphone.</li>
+  <li>Les informations sensibles ne sont pas exposées dans les pages publiques.</li>
+  <li>Le projet démarre correctement avec Vite, sans erreur bloquante.</li>
+  <li><span class="new">V4.1</span> Chaque rôle simulé ne voit que les menus prévus en section 10.</li>
+  <li><span class="new">V4.1</span> <em>npm run build</em> et <em>npm run lint</em> s’exécutent sans erreur.</li>
+</ul>
+
+<h2>13. Livrables attendus</h2>
+<p>Code source du Frontend, pages responsive, composants réutilisables, données fictives, navigation configurée et README avec les instructions d’installation et de lancement.</p>
+<p><span class="new">V4.1</span> Le README liste aussi les comptes de démonstration par rôle et la procédure de réinitialisation des données.</p>
+<h3>Fonctionnalités prévues pour une version ultérieure</h3>
+<div class="note">Authentification complète, paiements réels, notifications push, comptabilité avancée, rapports détaillés, lecteur numérique complet et application mobile dédiée.</div>
+<h3>Objectif final</h3>
+<p>Créer pour le Centre d’Alliance de Réveil des Nations une plateforme de gestion et de communication moderne, en reproduisant fidèlement le tableau de bord visuel validé.</p>
+
+<div class="annex">
+  <h2>Annexe — Variante de couleur à titre de comparaison <span class="new">V4.1</span></h2>
+  <p>À la demande du porteur de projet, une seconde maquette du même tableau de bord a été produite avec une palette bleue (<em>exemple_2_palette_bleue.html</em>). Elle sert uniquement à comparer.</p>
+  <table>
+    <tr><th>Rôle de la teinte</th><th>Palette A — cahier des charges (référence)</th><th>Palette B — bleue (comparaison)</th></tr>
+    <tr><td>Barre latérale, éléments forts</td><td><span class="sw" style="background:#04483E"></span>#04483E</td><td><span class="sw" style="background:#2347E0"></span>#2347E0</td></tr>
+    <tr><td>Courbes, icônes, accents foncés</td><td><span class="sw" style="background:#2C5040"></span>#2C5040</td><td><span class="sw" style="background:#1A33A8"></span>#1A33A8</td></tr>
+    <tr><td>Graphiques secondaires</td><td><span class="sw" style="background:#98B9A0"></span>#98B9A0</td><td><span class="sw" style="background:#93A9F5"></span>#93A9F5</td></tr>
+    <tr><td>Pastilles, fonds doux</td><td><span class="sw" style="background:#EBF5EB"></span>#EBF5EB</td><td><span class="sw" style="background:#EAF0FE"></span>#EAF0FE</td></tr>
+    <tr><td>Arrière-plan général</td><td><span class="sw" style="background:#F5F8FA"></span>#F5F8FA</td><td><span class="sw" style="background:#F4F6FB"></span>#F4F6FB</td></tr>
+  </table>
+  <p class="small">Tant qu’aucune décision écrite ne modifie la référence, la palette A reste la seule palette contractuelle et la règle impérative de la section 2 s’applique. Le changement de palette, s’il est décidé, ne touche que le thème (section 2) : la structure, les blocs et les fonctions restent identiques.</p>
+</div>
+
+<p class="small" style="margin-top:24px">Fin du cahier des charges — CARN Frontend V4.1</p>
+</body>
+</html>
