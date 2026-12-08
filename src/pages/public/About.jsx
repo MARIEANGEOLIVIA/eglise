@@ -18,7 +18,7 @@ import { departmentsInfo, history } from '../../data/catalog'
 
 const lift = {
   transition: 'transform .3s ease, box-shadow .3s ease',
-  '&:hover': { transform: 'translateY(-6px)', boxShadow: '0 16px 32px rgba(4,72,62,.14)' },
+  '&:hover': { transform: 'translateY(-6px)', boxShadow: '0 16px 32px rgba(15,29,176,.14)' },
   '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
 }
 
@@ -109,7 +109,7 @@ export default function About() {
           <Reveal direction="left" sx={{ position: 'relative', maxWidth: 340, width: '100%', mx: { xs: 'auto', md: 0 } }}>
             <Box sx={{ position: 'absolute', inset: 0, transform: 'translate(14px, 14px)', borderRadius: '24px', bgcolor: c.tint }} />
             <Box component="img" src={img.bible} alt="Bible ouverte" loading="lazy" sx={{ position: 'relative', width: '100%', aspectRatio: '4 / 5', objectFit: 'cover', borderRadius: '24px', display: 'block' }} />
-            <Chip label="Photo du pasteur à fournir" size="small" sx={{ position: 'absolute', left: 14, bottom: 14, bgcolor: 'rgba(4,72,62,.85)', color: '#fff' }} />
+            <Chip label="Photo du pasteur à fournir" size="small" sx={{ position: 'absolute', left: 14, bottom: 14, bgcolor: 'rgba(15,29,176,.85)', color: '#fff' }} />
           </Reveal>
           <Reveal direction="right" delay={150}>
             <Typography sx={{ color: 'success.main', fontWeight: 700, fontSize: 13, textTransform: 'uppercase', letterSpacing: 1 }}>Notre pasteur</Typography>

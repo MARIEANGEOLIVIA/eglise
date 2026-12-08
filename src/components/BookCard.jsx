@@ -17,7 +17,7 @@ export default function BookCard({ book, notify }) {
   const out = book.stock === 0
 
   return (
-    <Card sx={{ height: '100%', display: 'flex', flexDirection: 'column', transition: 'transform .3s, box-shadow .3s', '&:hover': { transform: 'translateY(-6px)', boxShadow: '0 16px 32px rgba(4,72,62,.14)' } }}>
+    <Card sx={{ height: '100%', display: 'flex', flexDirection: 'column', transition: 'transform .3s, box-shadow .3s', '&:hover': { transform: 'translateY(-6px)', boxShadow: '0 16px 32px rgba(15,29,176,.14)' } }}>
       <CardActionArea component={RouterLink} to={`/librairie/${book.id}`} sx={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'stretch', justifyContent: 'flex-start' }}>
         <Box sx={{ position: 'relative', m: 1.5, mb: 0, aspectRatio: '4 / 3', borderRadius: '12px', overflow: 'hidden' }}>
           <Box component="img" src={book.image} alt={`Photo : ${book.title}`} title={`Photo : ${book.credit}`} loading="lazy" sx={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', transition: 'transform .6s', '.MuiCard-root:hover &': { transform: 'scale(1.08)' } }} />

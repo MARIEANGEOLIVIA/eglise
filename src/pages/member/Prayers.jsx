@@ -33,7 +33,7 @@ export default function Prayers() {
   const statusSx = {
     nouvelle: { bgcolor: '#FFF4E0', color: '#8A5A00' },
     'en-cours': { bgcolor: c.tint, color: c.primary },
-    traitee: { bgcolor: '#EEF2F4', color: '#5F6F6C' },
+    traitee: { bgcolor: '#EEF1FA', color: '#5B6280' },
   }
 
   const submit = (e) => {

@@ -7,7 +7,7 @@ export const theme = createTheme({
     secondary: { main: c.soft2 },
     success: { main: c.accent },
     background: { default: c.bg, paper: '#fff' },
-    text: { primary: c.ink, secondary: '#5F6F6C' },
+    text: { primary: c.ink, secondary: '#5B6280' },
   },
   // Teintes CARN accessibles partout via theme.carn
   carn: c,
@@ -22,7 +22,7 @@ export const theme = createTheme({
     MuiCard: {
       defaultProps: { elevation: 0 },
       styleOverrides: {
-        root: { borderRadius: 16, boxShadow: '0 2px 10px rgba(16,40,35,.05)' },
+        root: { borderRadius: 16, boxShadow: '0 2px 10px rgba(20,24,61,.05)' },
       },
     },
     MuiCardContent: {

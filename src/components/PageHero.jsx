@@ -13,7 +13,7 @@ const enter = (delay) => ({
   '@media (prefers-reduced-motion: reduce)': { animation: 'none' },
 })
 
-// Bannière des pages intérieures de l'espace public : photo + voile vert + fil d'Ariane.
+// Bannière des pages intérieures de l'espace public : photo + voile bleu + fil d'Ariane.
 export default function PageHero({ title, subtitle, image, crumbs = [], position = 'center' }) {
   const c = useTheme().carn
 

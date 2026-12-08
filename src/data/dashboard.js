@@ -16,8 +16,8 @@ export const stats = {
 }
 
 export const upcomingEvents = [
-  { id: 1, day: 14, month: 'Déc', title: 'Culte dominical', time: '09h00 – 12h00', kind: 'culte' },
-  { id: 2, day: 20, month: 'Déc', title: 'Réunion de prière', time: '19h00 – 21h00', kind: 'priere' },
+  { id: 1, day: 13, month: 'Déc', title: 'Culte dominical', time: '09h00 – 12h00', kind: 'culte' },
+  { id: 2, day: 17, month: 'Déc', title: 'Réunion de prière', time: '19h00 – 21h00', kind: 'priere' },
   { id: 3, day: 25, month: 'Déc', title: 'Veillée de Noël', time: '18h00 – 22h00', kind: 'noel' },
 ]
 

@@ -34,7 +34,7 @@ export default function DemoPlayer({ item }) {
   const video = item.type === 'Vidéo'
 
   return (
-    <Box sx={{ borderRadius: '20px', overflow: 'hidden', bgcolor: '#0b1f1b', color: '#fff' }}>
+    <Box sx={{ borderRadius: '20px', overflow: 'hidden', bgcolor: '#0B0F3A', color: '#fff' }}>
       {/* Écran */}
       <Box className="player-screen" sx={{ position: 'relative', aspectRatio: video ? '16 / 9' : '16 / 6', overflow: 'hidden' }}>
         <Box component="img" src={item.image} alt="" sx={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: playing ? 0.85 : 0.55, transition: 'opacity .5s', transform: playing ? 'scale(1.04)' : 'none', transitionProperty: 'opacity, transform', transitionDuration: '.5s, 8s' }} />

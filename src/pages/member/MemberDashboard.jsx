@@ -41,7 +41,7 @@ export default function MemberDashboard() {
       <Box sx={{ display: 'grid', gap: 2, mb: 2, gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', lg: 'repeat(4, 1fr)' } }}>
         {tiles.map((t, i) => (
           <Reveal key={t.label} delay={i * 90}>
-            <Card component={RouterLink} to={t.to} sx={{ p: 2.25, display: 'flex', alignItems: 'center', gap: 1.75, height: '100%', textDecoration: 'none', color: 'inherit', transition: 'transform .25s, box-shadow .25s', '&:hover': { transform: 'translateY(-3px)', boxShadow: '0 10px 24px rgba(16,40,35,.10)' } }}>
+            <Card component={RouterLink} to={t.to} sx={{ p: 2.25, display: 'flex', alignItems: 'center', gap: 1.75, height: '100%', textDecoration: 'none', color: 'inherit', transition: 'transform .25s, box-shadow .25s', '&:hover': { transform: 'translateY(-3px)', boxShadow: '0 10px 24px rgba(20,24,61,.10)' } }}>
               <Box sx={{ width: 52, height: 52, borderRadius: '50%', bgcolor: c.tint, color: c.primary2, display: 'grid', placeItems: 'center', flex: 'none' }}><t.icon /></Box>
               <Box>
                 <Typography sx={{ fontSize: 22, fontWeight: 800 }}><CountUp value={t.value} /></Typography>

@@ -46,7 +46,7 @@ npm run lint     # vérification du code
 
 ## Couleurs
 
-Le projet utilise la palette verte du cahier des charges. Elle est définie une seule fois dans `src/theme/palettes.js` et ne doit pas être modifiée.
+Le projet utilise la palette « Bleu Roi » (couleur principale `#4169E1`, nuances de `#0F1DB0` à `#C4D2F9`). Elle remplace la palette verte du cahier des charges. Elle est définie une seule fois dans `src/theme/palettes.js` : pour changer les couleurs, modifier ce fichier.
 
 ## Structure
 

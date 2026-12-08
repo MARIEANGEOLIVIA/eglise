@@ -29,7 +29,7 @@ const noMotion = { '@media (prefers-reduced-motion: reduce)': { animation: 'none
 // Carte qui se soulève au survol
 const lift = {
   transition: 'transform .3s ease, box-shadow .3s ease',
-  '&:hover': { transform: 'translateY(-6px)', boxShadow: '0 16px 32px rgba(4,72,62,.14)' },
+  '&:hover': { transform: 'translateY(-6px)', boxShadow: '0 16px 32px rgba(15,29,176,.14)' },
   ...noMotion,
 }
 
@@ -92,7 +92,7 @@ function Hero() {
           }}
         />
       ))}
-      {/* Voile vert : garde la palette du cahier des charges et la lisibilité */}
+      {/* Voile bleu : garde la palette Bleu Roi et la lisibilité */}
       <Box sx={{ position: 'absolute', inset: 0, background: `linear-gradient(100deg, ${c.primary}F5 0%, ${c.primary}D0 45%, ${c.gradA}80 100%)` }} />
 
       <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 1, pt: { xs: 7, md: 8 }, pb: { xs: 14, md: 16 } }}>
@@ -200,7 +200,7 @@ export default function Home() {
           <Reveal direction="left" sx={{ position: 'relative', maxWidth: 380, width: '100%', mx: { xs: 'auto', md: 0 } }}>
             <Box sx={{ position: 'absolute', inset: 0, transform: 'translate(14px, 14px)', borderRadius: '24px', bgcolor: c.tint }} />
             <Box component="img" src={img.bible} alt="Bible ouverte" loading="lazy" sx={{ position: 'relative', width: '100%', aspectRatio: '4 / 5', objectFit: 'cover', borderRadius: '24px', display: 'block' }} />
-            <Chip label="Photo du pasteur à fournir" size="small" sx={{ position: 'absolute', left: 14, bottom: 14, bgcolor: 'rgba(4,72,62,.85)', color: '#fff' }} />
+            <Chip label="Photo du pasteur à fournir" size="small" sx={{ position: 'absolute', left: 14, bottom: 14, bgcolor: 'rgba(15,29,176,.85)', color: '#fff' }} />
           </Reveal>
           <Reveal direction="right" delay={150}>
             <Typography sx={{ color: 'success.main', fontWeight: 700, fontSize: 13, textTransform: 'uppercase', letterSpacing: 1 }}>Notre pasteur</Typography>
@@ -288,7 +288,7 @@ export default function Home() {
                     >
                       {s.type === 'Audio' ? <HeadphonesRounded /> : <PlayArrowRounded sx={{ fontSize: 32 }} />}
                     </Box>
-                    <Chip label={s.type} size="small" sx={{ position: 'absolute', top: 12, left: 12, bgcolor: 'rgba(4,72,62,.8)', color: '#fff' }} />
+                    <Chip label={s.type} size="small" sx={{ position: 'absolute', top: 12, left: 12, bgcolor: 'rgba(15,29,176,.8)', color: '#fff' }} />
                     <Chip label={s.duration} size="small" sx={{ position: 'absolute', bottom: 12, right: 12, bgcolor: 'rgba(0,0,0,.45)', color: '#fff' }} />
                   </Box>
                   <Box sx={{ p: 2.25 }}>

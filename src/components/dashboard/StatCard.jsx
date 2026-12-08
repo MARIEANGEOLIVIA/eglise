@@ -18,7 +18,7 @@ export default function StatCard({ kpi }) {
   const fg = m ? '#fff' : c.ink
 
   return (
-    <Card sx={{ p: 2.25, transition: 'transform .25s ease, box-shadow .25s ease', '&:hover': { transform: 'translateY(-3px)', boxShadow: '0 10px 24px rgba(16,40,35,.10)' }, display: 'flex', alignItems: 'center', gap: 1.75, height: '100%', background: m ? `linear-gradient(120deg, ${c.gradA}, ${c.gradB})` : '#fff' }}>
+    <Card sx={{ p: 2.25, transition: 'transform .25s ease, box-shadow .25s ease', '&:hover': { transform: 'translateY(-3px)', boxShadow: '0 10px 24px rgba(20,24,61,.10)' }, display: 'flex', alignItems: 'center', gap: 1.75, height: '100%', background: m ? `linear-gradient(120deg, ${c.gradA}, ${c.gradB})` : '#fff' }}>
       <Box sx={{ width: 52, height: 52, borderRadius: '50%', flex: 'none', display: 'grid', placeItems: 'center', bgcolor: m ? 'rgba(255,255,255,.15)' : c.tint, color: m ? '#fff' : c.primary2 }}>
         <Icon />
       </Box>

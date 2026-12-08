@@ -54,7 +54,7 @@ export default function VerseCarousel({ image, compact = false, size, sx }) {
         ...sx,
       }}
     >
-      {/* Photo de fond avec voile vert pour garder le contraste */}
+      {/* Photo de fond avec voile bleu pour garder le contraste */}
       {image && (
         <Box
           sx={{

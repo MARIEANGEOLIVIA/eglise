@@ -53,7 +53,7 @@ export default function BookDetail() {
             </Typography>
 
             <Box sx={{ display: 'flex', gap: 1.5, alignItems: 'center', flexWrap: 'wrap' }}>
-              <Box sx={{ display: 'flex', alignItems: 'center', border: '1px solid #DCE5E2', borderRadius: '12px', bgcolor: '#fff' }}>
+              <Box sx={{ display: 'flex', alignItems: 'center', border: '1px solid #DDE3F5', borderRadius: '12px', bgcolor: '#fff' }}>
                 <IconButton onClick={() => setQty((n) => Math.max(1, n - 1))} aria-label="Diminuer la quantité" disabled={out}><RemoveRounded /></IconButton>
                 <Typography sx={{ minWidth: 32, textAlign: 'center', fontWeight: 700 }} aria-live="polite">{qty}</Typography>
                 <IconButton onClick={() => setQty((n) => Math.min(b.stock || 1, n + 1))} aria-label="Augmenter la quantité" disabled={out}><AddRounded /></IconButton>

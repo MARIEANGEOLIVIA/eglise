@@ -53,7 +53,7 @@ function ListView({ items, onOpen }) {
       <Box sx={{ display: 'grid', gap: 1.5 }}>
         {list.map((p, i) => (
           <Reveal key={p.id} delay={i * 60}>
-            <Card sx={{ transition: 'transform .25s, box-shadow .25s', '&:hover': { transform: 'translateX(4px)', boxShadow: '0 10px 24px rgba(4,72,62,.12)' } }}>
+            <Card sx={{ transition: 'transform .25s, box-shadow .25s', '&:hover': { transform: 'translateX(4px)', boxShadow: '0 10px 24px rgba(15,29,176,.12)' } }}>
               <CardActionArea onClick={() => onOpen(p)} sx={{ display: 'flex', alignItems: 'stretch', justifyContent: 'flex-start' }}>
                 <Box sx={{ width: { xs: 90, sm: 150 }, flex: 'none', position: 'relative', overflow: 'hidden' }}>
                   <Box component="img" src={p.image} alt="" loading="lazy" sx={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />

@@ -34,7 +34,7 @@ export default function StatsChart() {
           slotProps={{ legend: { position: { vertical: 'top', horizontal: 'center' } } }}
           sx={{
             [`& .${lineClasses.area}`]: { fill: c.soft2, opacity: 0.18 },
-            '& .MuiChartsGrid-line': { stroke: '#E8EEEC' },
+            '& .MuiChartsGrid-line': { stroke: '#E8ECF8' },
             '& .MuiChartsAxis-line, & .MuiChartsAxis-tick': { display: 'none' },
             [`& .${lineClasses.line}`]: { strokeWidth: 2.6 },
           }}

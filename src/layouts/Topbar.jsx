@@ -29,7 +29,7 @@ export default function Topbar({ onMenu, notify, user = currentUser, notifCount 
           e.preventDefault()
           if (query) notify(`Recherche : « ${query} »`)
         }}
-        sx={{ flex: 1, maxWidth: 420, display: { xs: 'none', sm: 'flex' }, alignItems: 'center', gap: 1, bgcolor: '#EEF2F4', borderRadius: '22px', px: 2, py: 0.75, color: '#7A8886' }}
+        sx={{ flex: 1, maxWidth: 420, display: { xs: 'none', sm: 'flex' }, alignItems: 'center', gap: 1, bgcolor: '#EEF1FA', borderRadius: '22px', px: 2, py: 0.75, color: '#7A81A0' }}
       >
         <SearchRounded fontSize="small" />
         <InputBase value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Rechercher..." inputProps={{ 'aria-label': 'Rechercher' }} sx={{ flex: 1, fontSize: 14 }} />

@@ -26,7 +26,7 @@ export default function DepartmentsDonut() {
         <Box component="ul" sx={{ listStyle: 'none', m: 0, p: 0, flex: 1, display: 'grid', gap: 1.1 }}>
           {data.map((d) => (
             <Box component="li" key={d.id} sx={{ display: 'flex', alignItems: 'center', gap: 1, fontSize: 12.5 }}>
-              <Box sx={{ width: 9, height: 9, borderRadius: '50%', bgcolor: d.color, border: '1px solid #DBE5E2' }} />
+              <Box sx={{ width: 9, height: 9, borderRadius: '50%', bgcolor: d.color, border: '1px solid #DDE3F5' }} />
               <Typography sx={{ fontSize: 12.5 }}>{d.label}</Typography>
               <Typography sx={{ fontSize: 12.5, fontWeight: 600, ml: 'auto' }}>{d.value}%</Typography>
             </Box>

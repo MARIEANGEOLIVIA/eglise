@@ -66,10 +66,10 @@ export default function PublicLayout() {
         sx={{
           position: 'sticky', top: 0, zIndex: 10, color: '#fff', height: HEADER_H,
           mb: hasHero ? `-${HEADER_H}px` : 0,
-          bgcolor: overlay ? 'transparent' : 'rgba(4,72,62,.88)',
-          backgroundImage: overlay ? 'none' : `linear-gradient(120deg, rgba(4,72,62,.92), rgba(11,90,70,.86))`,
+          bgcolor: overlay ? 'transparent' : 'rgba(15,29,176,.88)',
+          backgroundImage: overlay ? 'none' : `linear-gradient(120deg, rgba(15,29,176,.92), rgba(47,68,219,.86))`,
           backdropFilter: overlay ? 'none' : 'blur(10px)',
-          boxShadow: overlay ? 'none' : '0 2px 14px rgba(4,72,62,.25)',
+          boxShadow: overlay ? 'none' : '0 2px 14px rgba(15,29,176,.25)',
           borderBottom: overlay ? '1px solid rgba(255,255,255,.12)' : '1px solid transparent',
           transition: 'background-color .35s, box-shadow .35s, border-color .35s',
         }}

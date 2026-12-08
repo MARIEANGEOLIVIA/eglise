@@ -28,7 +28,7 @@ export default function Announcements() {
       <Box sx={{ display: 'grid', gap: 1.5 }}>
         {items.map((a, i) => (
           <Reveal key={a.id} delay={i * 70}>
-            <Card sx={{ p: 2.5, display: 'flex', gap: 2, alignItems: 'flex-start', borderLeft: `4px solid ${c.primary}`, transition: 'transform .25s, box-shadow .25s', '&:hover': { transform: 'translateX(4px)', boxShadow: '0 10px 24px rgba(4,72,62,.10)' } }}>
+            <Card sx={{ p: 2.5, display: 'flex', gap: 2, alignItems: 'flex-start', borderLeft: `4px solid ${c.primary}`, transition: 'transform .25s, box-shadow .25s', '&:hover': { transform: 'translateX(4px)', boxShadow: '0 10px 24px rgba(15,29,176,.10)' } }}>
               <Box sx={{ width: 44, height: 44, borderRadius: '12px', bgcolor: c.tint, color: c.primary, display: 'grid', placeItems: 'center', flex: 'none' }}><CampaignRounded /></Box>
               <Box>
                 <Box sx={{ display: 'flex', gap: 1, alignItems: 'center', flexWrap: 'wrap', mb: 0.5 }}>
